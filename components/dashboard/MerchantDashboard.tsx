@@ -12,16 +12,29 @@ import StatCard from '@/components/dashboard/StatCard';
 import type { CurrentUser } from '@/lib/auth/CurrentUserContext';
 import { orderSearchValues } from '@/lib/order/search';
 import { ApiError, formatDate, formatPrice } from '@/lib/api/http';
+import { listMyProducts } from '@/lib/api/products';
 import { listMerchantOrders, type MerchantOrderSummary } from '@/lib/api/orders';
 import { clientName } from '@/lib/order/format';
 
 const isToday = (iso: string) => new Date(iso).toDateString() === new Date().toDateString();
 
 /** Tableau de bord du commerçant : commandes à préparer, activité du jour, chiffre d'affaires. */
-export default function MerchantDashboard({ user, catalogCount }: { user: CurrentUser; catalogCount: React.ReactNode }) {
+export default function MerchantDashboard({ user }: { user: CurrentUser }) {
     const router = useRouter();
     const [orders, setOrders] = useState<MerchantOrderSummary[] | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [myProductCount, setMyProductCount] = useState<React.ReactNode>('…');
+
+    // nombre d'articles appartenant au commerçant connecté
+    useEffect(() => {
+        let cancelled = false;
+        listMyProducts(user, 0, 1)
+            .then((page) => !cancelled && setMyProductCount(page.totalElements))
+            .catch(() => !cancelled && setMyProductCount('—'));
+        return () => {
+            cancelled = true;
+        };
+    }, [user]);
     const [search, setSearch] = useState('');
 
     useEffect(() => {
@@ -51,7 +64,7 @@ export default function MerchantDashboard({ user, catalogCount }: { user: Curren
                 <StatCard title="À préparer" value={show(toPrepare.length)} icon="pi-inbox" color="orange" href="/commercant/commandes" />
                 <StatCard title="Commandes du jour" value={show(today.length)} icon="pi-calendar" color="blue" />
                 <StatCard title="Chiffre d'affaires" value={show(formatPrice(revenue))} icon="pi-euro" color="green" />
-                <StatCard title="Articles en vente" value={catalogCount} icon="pi-shopping-bag" color="purple" href="/catalogue" />
+                <StatCard title="Mes articles" value={myProductCount} icon="pi-shopping-bag" color="purple" />
 
                 <div className="col-12">
                     <div className="card">

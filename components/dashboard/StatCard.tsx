@@ -8,10 +8,12 @@ interface StatCardProps {
     /** Couleur PrimeFlex : blue, orange, green, cyan, purple, red... */
     color: string;
     href?: string;
+    /** Largeur de la carte dans la grille (PrimeFlex). */
+    cols?: string;
 }
 
 /** Carte de chiffre clé du tableau de bord : icône douce à gauche, grand chiffre à droite. */
-export default function StatCard({ title, value, icon, color, href }: StatCardProps) {
+export default function StatCard({ title, value, icon, color, href, cols = 'col-12 md:col-6 xl:col-3' }: StatCardProps) {
     const card = (
         <div className="card mb-0 h-full flex align-items-center gap-3">
             <div className={`flex align-items-center justify-content-center flex-shrink-0 bg-${color}-50 border-round-xl`} style={{ width: '3.5rem', height: '3.5rem' }}>
@@ -26,7 +28,7 @@ export default function StatCard({ title, value, icon, color, href }: StatCardPr
         </div>
     );
     return (
-        <div className="col-12 md:col-6 xl:col-3">
+        <div className={cols}>
             {href ? (
                 <Link href={href} className="text-color">
                     {card}
