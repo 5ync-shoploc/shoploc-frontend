@@ -5,7 +5,7 @@ COPY package.json package-lock.json ./
 # --ignore-scripts : aucun script d'installation des dépendances n'est exécuté
 RUN npm ci --ignore-scripts
 # Copie explicite des seuls fichiers utiles au build (pas de « COPY . . »)
-COPY next.config.js tsconfig.json next-env.d.ts .eslintrc.json ./
+COPY next.config.js tsconfig.json .eslintrc.json ./
 COPY app ./app
 COPY components ./components
 COPY layout ./layout
