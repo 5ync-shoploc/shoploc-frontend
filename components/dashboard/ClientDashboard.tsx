@@ -17,7 +17,7 @@ import { listMyOrders, type Order } from '@/lib/api/orders';
 const IN_PROGRESS = ['EN_ATTENTE', 'VALIDEE', 'PRETE'];
 
 /** Tableau de bord du client : son panier, ses commandes en cours, ses dernières commandes. */
-export default function ClientDashboard({ user, catalogCount }: { user: CurrentUser; catalogCount: React.ReactNode }) {
+export default function ClientDashboard({ user }: { user: CurrentUser }) {
     const router = useRouter();
     const [orders, setOrders] = useState<Order[] | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -48,10 +48,9 @@ export default function ClientDashboard({ user, catalogCount }: { user: CurrentU
         <>
             {error && <Message severity="error" className="mb-3 w-full justify-content-start" text={error} />}
             <div className="grid">
-                <StatCard title="Dans mon panier" value={show(cartCount)} icon="pi-shopping-cart" color="blue" href="/panier" />
-                <StatCard title="Commandes en cours" value={show(inProgress.length)} icon="pi-clock" color="orange" href="/commandes" />
-                <StatCard title="Total commandé" value={show(formatPrice(spent))} icon="pi-wallet" color="green" />
-                <StatCard title="Articles en vente" value={catalogCount} icon="pi-shopping-bag" color="purple" href="/catalogue" />
+                <StatCard cols="col-12 md:col-4" title="Dans mon panier" value={show(cartCount)} icon="pi-shopping-cart" color="blue" href="/panier" />
+                <StatCard cols="col-12 md:col-4" title="Commandes en cours" value={show(inProgress.length)} icon="pi-clock" color="orange" href="/commandes" />
+                <StatCard cols="col-12 md:col-4" title="Total commandé" value={show(formatPrice(spent))} icon="pi-wallet" color="green" />
 
                 <div className="col-12">
                     <div className="card">
