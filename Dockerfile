@@ -29,4 +29,4 @@ COPY --from=build /app/public ./public
 COPY --from=build /app/next.config.js ./
 USER node
 EXPOSE 3000
-CMD ["npx", "next", "start", "-p", "3000"]
+CMD ["node", "node_modules/next/dist/bin/next", "start", "-p", "3000"]
