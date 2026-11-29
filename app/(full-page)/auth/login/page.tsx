@@ -36,7 +36,6 @@ const LoginPage = () => {
     return (
         <AuthCard
             title="Connexion"
-            subtitle="Accédez à votre espace."
             footer={
                 <>
                     Pas encore de compte ?{' '}

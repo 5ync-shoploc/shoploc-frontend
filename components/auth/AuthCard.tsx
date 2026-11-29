@@ -6,14 +6,13 @@ import { LayoutContext } from '@/layout/context/layoutcontext';
 
 interface AuthCardProps {
     title: string;
-    subtitle: string;
     children: React.ReactNode;
     /** Lien ou texte affiché sous la carte (ex. « Pas encore de compte ? »). */
     footer?: React.ReactNode;
 }
 
 /** Cadre commun des pages de connexion et d'inscription : marque SHOPLOC et carte blanche sobre. */
-export default function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {
+export default function AuthCard({ title, children, footer }: AuthCardProps) {
     const { layoutConfig } = useContext(LayoutContext);
     const containerClassName = classNames('surface-ground flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden p-3', { 'p-input-filled': layoutConfig.inputStyle === 'filled' });
 
@@ -24,10 +23,7 @@ export default function AuthCard({ title, subtitle, children, footer }: AuthCard
                     SHOPLOC
                 </div>
                 <div className="surface-card border-1 surface-border border-round-xl shadow-1 p-5">
-                    <div className="mb-4">
-                        <div className="text-900 text-xl font-semibold mb-1">{title}</div>
-                        <span className="text-500">{subtitle}</span>
-                    </div>
+                    <div className="text-900 text-xl font-semibold mb-4">{title}</div>
                     {children}
                 </div>
                 {footer && <div className="text-center text-600 mt-4">{footer}</div>}
