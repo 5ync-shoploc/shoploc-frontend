@@ -35,7 +35,6 @@ const RegisterPage = () => {
     return (
         <AuthCard
             title="Créer un compte"
-            subtitle="Rejoignez les commerces de proximité."
             footer={
                 <>
                     Déjà inscrit ?{' '}
