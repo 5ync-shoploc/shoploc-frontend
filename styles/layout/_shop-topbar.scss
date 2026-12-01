@@ -19,7 +19,7 @@
         align-items: center;
         gap: 2rem;
         height: 100%;
-        max-width: 90rem;
+        max-width: calc(90rem + 4rem);
         margin: 0 auto;
         padding: 0 2rem;
     }
