@@ -2,16 +2,31 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { classNames } from 'primereact/utils';
 import { useCurrentUser } from '@/lib/auth/CurrentUserContext';
-import { isNavActive, shopNavItems } from './shopNav';
 import ShopAccountMenu from './ShopAccountMenu';
+import { isNavActive, shopNavItems } from './shopNav';
+
 
 const ShopTopbar = () => {
     const { user } = useCurrentUser();
     const pathname = usePathname();
     const items = shopNavItems(user?.role ?? null);
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    useEffect(() => {
+        setMenuOpen(false);
+    }, [pathname]);
+
+    useEffect(() => {
+        if (!menuOpen) {
+            return;
+        }
+        const onKeyDown = (event: KeyboardEvent) => event.key === 'Escape' && setMenuOpen(false);
+        document.addEventListener('keydown', onKeyDown);
+        return () => document.removeEventListener('keydown', onKeyDown);
+    }, [menuOpen]);
 
     return (
         <header className="shop-topbar">
@@ -51,8 +66,28 @@ const ShopTopbar = () => {
                             <ShopAccountMenu user={user} />
                         </>
                     )}
+                    <button type="button" className="shop-icon-btn shop-menu-toggle" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={menuOpen} aria-controls="shop-mobile-menu" onClick={() => setMenuOpen((value) => !value)}>
+                        <i className={classNames('pi', menuOpen ? 'pi-times' : 'pi-bars')} aria-hidden="true" />
+                    </button>
                 </div>
             </div>
+
+            {menuOpen && (
+                <>
+                    <div className="shop-mobile-backdrop" aria-hidden="true" onClick={() => setMenuOpen(false)} />
+                    <nav id="shop-mobile-menu" className="shop-mobile-menu" aria-label="Navigation principale">
+                        <ul>
+                            {items.map((item) => (
+                                <li key={item.href}>
+                                    <Link href={item.href} className={classNames('shop-mobile-link', { 'is-active': isNavActive(pathname, item.href) })} aria-current={isNavActive(pathname, item.href) ? 'page' : undefined}>
+                                        {item.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                </>
+            )}
         </header>
     );
 };
