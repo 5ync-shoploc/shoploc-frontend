@@ -6,12 +6,20 @@ import ClientDashboard from '@/components/dashboard/ClientDashboard';
 import MerchantDashboard from '@/components/dashboard/MerchantDashboard';
 import { useCurrentUser } from '@/lib/auth/CurrentUserContext';
 import { getMyProfile } from '@/lib/api/profile';
+import { useRouter } from 'next/navigation';
 
 /** Tableau de bord : son contenu dépend du rôle de l'utilisateur connecté. */
 export default function Dashboard() {
     const { user, ready } = useCurrentUser();
     // prénom affiché en en-tête ; retombe sur l'e-mail (user.label) tant qu'il n'est pas chargé
     const [firstName, setFirstName] = useState<string | null>(null);
+    const router = useRouter();
+
+    useEffect(() => {
+        if (ready && !user) {
+            router.replace('/catalogue');
+        }
+    }, [ready, user, router]);
 
     useEffect(() => {
         if (!user) {
@@ -28,7 +36,7 @@ export default function Dashboard() {
         };
     }, [user]);
 
-    if (!ready) return null;
+    if (!ready || !user) return null;
 
     return (
         <>
