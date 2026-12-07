@@ -50,6 +50,18 @@ const ShopAccountMenu = ({ user }: { user: CurrentUser }) => {
                         <strong>{displayName}</strong>
                         {user.name && <span>{user.label}</span>}
                     </div>
+                    <Link href="/profil" className="shop-account-item">
+                        <i className="pi pi-user" aria-hidden="true" />
+                        Mon profil
+                    </Link>
+                    <Link href="/profil/modifier" className="shop-account-item">
+                        <i className="pi pi-pencil" aria-hidden="true" />
+                        Modifier mon profil
+                    </Link>
+                    <Link href="/profil/mot-de-passe" className="shop-account-item">
+                        <i className="pi pi-key" aria-hidden="true" />
+                        Changer mon mot de passe
+                    </Link>
                     <Link href="/commandes" className="shop-account-item">
                         <i className="pi pi-list" aria-hidden="true" />
                         Mes commandes

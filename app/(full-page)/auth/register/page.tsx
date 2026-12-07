@@ -12,10 +12,10 @@ import { useAuthForm } from '@/lib/auth/useAuthForm';
 import { register } from '@/lib/api/auth';
 import type { Role } from '@/lib/auth/session';
 
+// La Collectivité (super admin de ShopLoc) ne s'inscrit pas : son compte est créé depuis Keycloak.
 const ROLE_OPTIONS: { label: string; value: Role }[] = [
     { label: 'Client', value: 'CLIENT' },
-    { label: 'Commerçant', value: 'COMMERCANT' },
-    { label: 'Collectivité', value: 'COLLECTIVITE' }
+    { label: 'Commerçant', value: 'COMMERCANT' }
 ];
 
 const RegisterPage = () => {
