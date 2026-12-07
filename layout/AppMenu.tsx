@@ -27,7 +27,10 @@ const AppMenu = () => {
         {
             label: 'Mon commerce',
             visible: isMerchant,
-            items: [{ label: 'Commandes à préparer', icon: 'pi pi-fw pi-inbox', to: '/commercant/commandes' }]
+            items: [
+                { label: 'Mes articles', icon: 'pi pi-fw pi-tags', to: '/commercant' },
+                { label: 'Commandes à préparer', icon: 'pi pi-fw pi-inbox', to: '/commercant/commandes' }
+            ]
         },
         {
             label: 'Boutique',
