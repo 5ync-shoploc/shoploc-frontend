@@ -91,7 +91,7 @@ export default function CartPage() {
             <Toast ref={toast} />
             <div className="flex justify-content-between align-items-center mb-3">
                 <h5 className="m-0">Mon panier</h5>
-                <Button label="Continuer mes achats" icon="pi pi-shopping-bag" outlined onClick={() => router.push('/catalogue')} />
+                <Button label="Continuer mes achats" icon="pi pi-shopping-bag" outlined onClick={() => router.push('/categories')} />
             </div>
 
             {error && <Message severity="error" className="mb-3 w-full justify-content-start" text={error} />}
@@ -103,7 +103,7 @@ export default function CartPage() {
                     <div className="flex flex-column align-items-center text-500 py-6">
                         <i className="pi pi-shopping-cart text-5xl mb-3" aria-hidden="true" />
                         <span className="text-lg">
-                            Votre panier est vide. Ajoutez des articles depuis le <Link href="/catalogue">catalogue</Link>.
+                            Votre panier est vide. Ajoutez des articles depuis le <Link href="/categories">catalogue</Link>.
                         </span>
                     </div>
                 )

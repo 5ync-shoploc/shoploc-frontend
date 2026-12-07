@@ -31,8 +31,8 @@ const AppMenu = () => {
         },
         {
             label: 'Boutique',
-            items: [{ label: 'Catalogue', icon: 'pi pi-fw pi-shopping-bag', to: '/catalogue' }]
-        }
+            items: [{ label: 'Catalogue', icon: 'pi pi-fw pi-shopping-bag', to: '/categories' }]
+        },
     ];
 
     return (

@@ -27,6 +27,11 @@ export function listProducts(page: number, size: number): Promise<PageResponse<P
     return apiFetch<PageResponse<Product>>(`/api/products?page=${page}&size=${size}&sort=name,asc`, null);
 }
 
+/** Les articles actifs d'une seule catégorie. */
+export function listProductsByCategory(categoryId: number, page: number, size: number): Promise<PageResponse<Product>> {
+    return apiFetch<PageResponse<Product>>(`/api/products/categories/${categoryId}/products?page=${page}&size=${size}&sort=name,asc`, null);
+}
+
 /** Les articles du commerçant connecté (rôle COMMERCANT). */
 export function listMyProducts(user: CurrentUser, page: number, size: number): Promise<PageResponse<Product>> {
     return apiFetch<PageResponse<Product>>(`/api/products/my-products?page=${page}&size=${size}`, user);
