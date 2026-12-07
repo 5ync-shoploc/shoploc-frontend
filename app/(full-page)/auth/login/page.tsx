@@ -14,7 +14,7 @@ import type { Role } from '@/lib/auth/session';
 
 /** SCRUM-64 : après la connexion, chaque rôle va directement sur son espace. */
 function homeFor(role: Role): string {
-    if (role === 'CLIENT') return '/catalogue';
+    if (role === 'CLIENT') return '/categories';
     if (role === 'COMMERCANT') return '/commercant';
     return '/';
 }

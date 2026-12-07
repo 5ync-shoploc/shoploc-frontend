@@ -27,7 +27,7 @@ const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
     /** RG05 : ferme la session puis ramène le visiteur au catalogue. */
     const signOut = () => {
         logout();
-        router.push('/catalogue');
+        router.push('/categories');
     };
 
     /** Actions du menu Profil, au menu pour tout utilisateur connecté. */
