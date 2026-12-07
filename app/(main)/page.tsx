@@ -29,7 +29,8 @@ export default function Dashboard() {
         };
     }, [user]);
 
-    if (!ready || !user) return null;
+    if (!ready) return null;
+    if (!user) return <CategoryLanding />;
 
     return (
         <>
