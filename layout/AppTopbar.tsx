@@ -5,18 +5,15 @@ import React, { forwardRef, useContext, useImperativeHandle, useRef } from 'reac
 import { AppTopbarRef } from '@/types';
 import { LayoutContext } from './context/layoutcontext';
 import { Avatar } from 'primereact/avatar';
-import { Menu } from 'primereact/menu';
-import { MenuItem } from 'primereact/menuitem';
 import { useCurrentUser } from '@/lib/auth/CurrentUserContext';
 
 const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
     const { layoutState, onMenuToggle, showProfileSidebar } = useContext(LayoutContext);
-    const { user, ready, logout } = useCurrentUser();
+    const { user, logout } = useCurrentUser();
     const router = useRouter();
     const menubuttonRef = useRef(null);
     const topbarmenuRef = useRef(null);
     const topbarmenubuttonRef = useRef(null);
-    const profileMenuRef = useRef<Menu>(null);
 
     useImperativeHandle(ref, () => ({
         menubutton: menubuttonRef.current,
@@ -24,30 +21,10 @@ const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
         topbarmenubutton: topbarmenubuttonRef.current
     }));
 
-    /** RG05 : ferme la session puis ramène le visiteur au catalogue. */
     const signOut = () => {
         logout();
-        router.push('/catalogue');
+        router.push('/auth/login');
     };
-
-    /** Actions du menu Profil, au menu pour tout utilisateur connecté. */
-    const profileItems: MenuItem[] = [
-        { label: 'Mon profil', icon: 'pi pi-user', command: () => router.push('/profil') },
-        { label: 'Modifier mon profil', icon: 'pi pi-pencil', command: () => router.push('/profil/modifier') },
-        { label: 'Changer mon mot de passe', icon: 'pi pi-key', command: () => router.push('/profil/mot-de-passe') },
-        { separator: true },
-        { label: 'Se déconnecter', icon: 'pi pi-sign-out', command: signOut }
-    ];
-
-    const displayName = user ? user.name ?? user.label : '';
-
-    const avatar = (
-        <Avatar
-            label={displayName.charAt(0).toUpperCase()}
-            shape="circle"
-            style={{ backgroundColor: 'var(--primary-color)', color: '#fff' }}
-        />
-    );
 
     return (
         <div className="layout-topbar">
@@ -66,31 +43,19 @@ const AppTopbar = forwardRef<AppTopbarRef>((props, ref) => {
             </button>
 
             <div ref={topbarmenuRef} className={classNames('layout-topbar-menu', { 'layout-topbar-menu-mobile-active': layoutState.profileSidebarVisible })}>
-                {!ready ? null : user ? (
-                    <>
-                        <button
-                            type="button"
-                            className="layout-topbar-profile p-link"
-                            aria-haspopup="true"
-                            aria-controls="profile-menu"
-                            title="Menu du profil"
-                            onClick={(event) => profileMenuRef.current?.toggle(event)}
-                        >
-                            {avatar}
-                            <span className="layout-topbar-profile-name">{user.name ?? user.label}</span>
-                            <i className="pi pi-angle-down text-sm" />
-                        </button>
-                        <Menu id="profile-menu" model={profileItems} popup ref={profileMenuRef} />
-                    </>
+                {user ? (
+                    <Avatar
+                        label={user.label.charAt(0).toUpperCase()}
+                        shape="circle"
+                        className="align-self-center cursor-pointer"
+                        style={{ backgroundColor: 'var(--primary-color)', color: '#fff' }}
+                        onClick={signOut}
+                        title="Se déconnecter"
+                    />
                 ) : (
-                    <>
-                        <Link href="/auth/login" className="p-button p-button-text p-button-sm">
-                            Se connecter
-                        </Link>
-                        <Link href="/auth/register" className="p-button p-button-outlined p-button-sm">
-                            S&apos;inscrire
-                        </Link>
-                    </>
+                    <Link href="/auth/login" className="align-self-center">
+                        Se connecter
+                    </Link>
                 )}
             </div>
         </div>

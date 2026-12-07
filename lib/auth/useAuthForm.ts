@@ -19,8 +19,6 @@ export function useAuthForm(action: () => Promise<void>) {
             await action();
         } catch (err) {
             setError(err instanceof ApiError ? err.message : 'Erreur inattendue.');
-        } finally {
-            // L'action peut rester sur la même page : le bouton doit redevenir actif.
             setBusy(false);
         }
     };

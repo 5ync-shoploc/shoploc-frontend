@@ -28,10 +28,6 @@ interface StoredSession {
     refreshToken: string;
     /** Date d'expiration de l'accessToken, en millisecondes (Date.now()). */
     expiresAt: number;
-    /** Nom affiché après modification du profil : le jeton garde l'ancien jusqu'à la prochaine connexion. */
-    displayName?: string;
-    /** E-mail affiché après modification du profil (même raison). */
-    email?: string;
 }
 
 const STORAGE_KEY = 'shoploc.session';
@@ -70,11 +66,7 @@ function userOf(stored: StoredSession): CurrentUser | null {
         if (!role || typeof payload.sub !== 'string') {
             return null;
         }
-        // Les valeurs enregistrées après une modification du profil priment sur
-        // celles du jeton, qui ne sont renouvelées qu'à la prochaine connexion.
-        const email = stored.email || (typeof payload.email === 'string' ? payload.email : payload.sub);
-        const name = stored.displayName || nameOf(payload);
-        return { id: payload.sub, role, label: email, name };
+        return { id: payload.sub, role, label: typeof payload.email === 'string' ? payload.email : payload.sub, name: nameOf(payload) };
     } catch {
         return null;
     }
@@ -100,29 +92,6 @@ export function saveSession(tokens: TokenResponse): CurrentUser | null {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
     } catch {
         // stockage indisponible : la session ne survivra pas à un rechargement de la page
-    }
-    return userOf(stored);
-}
-
-/**
- * Met à jour le nom/e-mail affichés après une modification du profil, sans
- * attendre une nouvelle connexion. Renvoie l'utilisateur à jour.
- */
-export function updateSessionIdentity(identity: { name?: string; email?: string }): CurrentUser | null {
-    const stored = readStoredSession();
-    if (!stored) {
-        return null;
-    }
-    if (identity.name !== undefined) {
-        stored.displayName = identity.name.trim();
-    }
-    if (identity.email !== undefined) {
-        stored.email = identity.email.trim();
-    }
-    try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
-    } catch {
-        // stockage indisponible : la mise à jour ne survivra pas au rechargement
     }
     return userOf(stored);
 }

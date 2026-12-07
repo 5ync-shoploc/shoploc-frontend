@@ -79,41 +79,9 @@
         padding: 0;
         list-style: none;
         display: flex;
-        align-items: center;
-        gap: .5rem;
 
         .layout-topbar-button {
             margin-left: 1rem;
-        }
-    }
-
-    /* RG01 : nom + icône du profil, cliquables pour ouvrir le menu Profil. */
-    .layout-topbar-profile {
-        display: inline-flex;
-        align-items: center;
-        gap: .5rem;
-        max-width: 18rem;
-        padding: .25rem .75rem .25rem .25rem;
-        border: 0;
-        border-radius: 2rem;
-        background: transparent;
-        color: var(--text-color);
-        cursor: pointer;
-        transition: background-color $transitionDuration;
-
-        &:hover {
-            background-color: var(--surface-hover);
-        }
-
-        &:focus {
-            @include focused();
-        }
-
-        .layout-topbar-profile-name {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            font-weight: 500;
         }
     }
 }
@@ -154,7 +122,7 @@
             animation: scalein 0.15s linear;
 
             &.layout-topbar-menu-mobile-active {
-                display: flex;
+                display: block
             }
 
             .layout-topbar-button {
@@ -175,23 +143,6 @@
                     font-weight: medium;
                     display: block;
                 }
-            }
-
-            .layout-topbar-profile {
-                width: 100%;
-                max-width: none;
-                justify-content: flex-start;
-                border-radius: 12px;
-                padding: 1rem;
-
-                .layout-topbar-profile-name {
-                    display: block;
-                }
-            }
-
-            .p-button {
-                width: 100%;
-                margin: 0;
             }
         }
     }
