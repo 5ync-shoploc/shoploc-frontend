@@ -49,7 +49,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
 
     return (
         <div className="card">
-            <Button label="Retour au catalogue" icon="pi pi-arrow-left" text className="mb-3 px-0" onClick={() => router.push('/catalogue')} />
+            <Button label="Retour au catalogue" icon="pi pi-arrow-left" text className="mb-3 px-0" onClick={() => router.push('/categories')} />
 
             {loading && (
                 <div className="grid" aria-busy="true" aria-label="Chargement de l'article">

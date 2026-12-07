@@ -4,22 +4,15 @@ import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import ClientDashboard from '@/components/dashboard/ClientDashboard';
 import MerchantDashboard from '@/components/dashboard/MerchantDashboard';
+import CategoryLanding from '@/components/home/CategoryLanding';
 import { useCurrentUser } from '@/lib/auth/CurrentUserContext';
 import { getMyProfile } from '@/lib/api/profile';
-import { useRouter } from 'next/navigation';
 
-/** Tableau de bord : son contenu dépend du rôle de l'utilisateur connecté. */
+/** Visiteur : accueil par catégories. Connecté : tableau de bord, dont le contenu dépend du rôle. */
 export default function Dashboard() {
     const { user, ready } = useCurrentUser();
     // prénom affiché en en-tête ; retombe sur l'e-mail (user.label) tant qu'il n'est pas chargé
     const [firstName, setFirstName] = useState<string | null>(null);
-    const router = useRouter();
-
-    useEffect(() => {
-        if (ready && !user) {
-            router.replace('/catalogue');
-        }
-    }, [ready, user, router]);
 
     useEffect(() => {
         if (!user) {
@@ -36,7 +29,8 @@ export default function Dashboard() {
         };
     }, [user]);
 
-    if (!ready || !user) return null;
+    if (!ready) return null;
+    if (!user) return <CategoryLanding />;
 
     return (
         <>
@@ -46,7 +40,7 @@ export default function Dashboard() {
             {user?.role === 'COMMERCANT' && <MerchantDashboard user={user} />}
             {user?.role !== 'CLIENT' && user?.role !== 'COMMERCANT' && (
                 <div className="card">
-                    Aucun tableau de bord pour ce rôle pour l’instant. Parcourez le <Link href="/catalogue">catalogue</Link>.
+                    Aucun tableau de bord pour ce rôle pour l’instant. Parcourez le <Link href="/categories">catalogue</Link>.
                 </div>
             )}
         </>
