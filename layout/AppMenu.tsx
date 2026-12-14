@@ -8,6 +8,7 @@ const AppMenu = () => {
     const { user } = useCurrentUser();
     const isClient = user?.role === 'CLIENT';
     const isMerchant = user?.role === 'COMMERCANT';
+    const isCollectivite = user?.role === 'COLLECTIVITE';
 
     const model: AppMenuItem[] = [
         {
@@ -35,6 +36,11 @@ const AppMenu = () => {
         {
             label: 'Boutique',
             items: [{ label: 'Catalogue', icon: 'pi pi-fw pi-shopping-bag', to: '/categories' }]
+        },
+        {
+            label: 'Gouvernance',
+            visible: isCollectivite,
+            items: [{ label: 'Commerçants à valider', icon: 'pi pi-fw pi-verified', to: '/collectivite/validations' }]
         },
     ];
 

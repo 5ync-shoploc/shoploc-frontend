@@ -20,6 +20,7 @@ import { ApiError, formatPrice } from '@/lib/api/http';
 import { listMyCommerces, type Commerce } from '@/lib/api/commerces';
 import { listCategories, type Category } from '@/lib/api/categories';
 import { createProduct, deleteProduct, listMyProducts, updateProduct, type MerchantProduct, type ProductFormValues } from '@/lib/api/products';
+import { getMyValidation, type Validation } from '@/lib/api/governance';
 
 interface ArticleForm {
     name: string;
@@ -42,6 +43,7 @@ export default function MerchantArticlesPage() {
     const [commerces, setCommerces] = useState<Commerce[]>([]);
     const [categories, setCategories] = useState<Category[]>([]);
     const [products, setProducts] = useState<MerchantProduct[]>([]);
+    const [validation, setValidation] = useState<Validation | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [search, setSearch] = useState('');
@@ -59,6 +61,12 @@ export default function MerchantArticlesPage() {
                 setProducts(productsPage.content);
                 setCommerces(myCommerces);
                 setCategories(allCategories);
+                // Pas (encore) de commerce : on va voir où en est la demande de validation (SCRUM-79).
+                if (myCommerces.length === 0) {
+                    getMyValidation(user)
+                        .then(setValidation)
+                        .catch(() => setValidation(null));
+                }
             })
             .catch((e) => setError(e instanceof ApiError ? e.message : 'Erreur inattendue.'))
             .finally(() => setLoading(false));
@@ -162,7 +170,19 @@ export default function MerchantArticlesPage() {
                 </div>
 
                 {error && <Message severity="error" className="mb-3 w-full justify-content-start" text={error} />}
-                {!loading && !error && commerces.length === 0 && <Message severity="warn" className="mb-3 w-full justify-content-start" text="Aucun commerce associé à votre compte : contactez un administrateur." />}
+                {!loading && !error && commerces.length === 0 && (
+                    <Message
+                        severity={validation?.statut === 'REFUSEE' ? 'error' : 'warn'}
+                        className="mb-3 w-full justify-content-start"
+                        text={
+                            validation?.statut === 'EN_ATTENTE'
+                                ? `Votre demande de validation pour « ${validation.nomCommerce} » est en cours de traitement par la collectivité.`
+                                : validation?.statut === 'REFUSEE'
+                                  ? `Votre demande de validation a été refusée${validation.motifRefus ? ` : ${validation.motifRefus}` : '.'}`
+                                  : 'Aucun commerce associé à votre compte : contactez un administrateur.'
+                        }
+                    />
+                )}
 
                 <DataTable
                     value={products.filter((p) => matchesSearch(search, [p.name, p.category.label]))}
