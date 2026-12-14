@@ -10,6 +10,7 @@ import { InputText } from 'primereact/inputtext';
 import AuthCard from '@/components/auth/AuthCard';
 import { useAuthForm } from '@/lib/auth/useAuthForm';
 import { register } from '@/lib/api/auth';
+import { createValidation } from '@/lib/api/governance';
 import type { Role } from '@/lib/auth/session';
 
 // La Collectivité (super admin de ShopLoc) ne s'inscrit pas : son compte est créé depuis Keycloak.
@@ -26,9 +27,20 @@ const RegisterPage = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [role, setRole] = useState<Role>('CLIENT');
+    const [nomCommerce, setNomCommerce] = useState('');
+    const [adresseCommerce, setAdresseCommerce] = useState('');
+    const [telephoneCommerce, setTelephoneCommerce] = useState('');
 
     const { error, busy, submit } = useAuthForm(async () => {
-        await register({ lastName, firstName, email, password, role });
+        const created = await register({ lastName, firstName, email, password, role });
+        if (role === 'COMMERCANT') {
+            // SCRUM-79 : demande de validation du commerce créée automatiquement, avant toute connexion
+            // (le compte n'a pas encore de jeton : les en-têtes de confiance suffisent côté governance-service).
+            await createValidation(
+                { id: created.id, role: created.role, label: created.email },
+                { nomCommerce, adresseCommerce, telephoneCommerce: telephoneCommerce.trim() ? telephoneCommerce.trim() : null }
+            );
+        }
         router.push('/auth/login?inscrit=1');
     });
 
@@ -83,6 +95,30 @@ const RegisterPage = () => {
                     </label>
                     <Dropdown inputId="role" value={role} options={ROLE_OPTIONS} onChange={(e) => setRole(e.value)} className="w-full" />
                 </div>
+
+                {role === 'COMMERCANT' && (
+                    <>
+                        <div>
+                            <label htmlFor="nomCommerce" className="block text-700 font-medium mb-2">
+                                Nom du commerce
+                            </label>
+                            <InputText id="nomCommerce" value={nomCommerce} onChange={(e) => setNomCommerce(e.target.value)} required className="w-full" />
+                        </div>
+                        <div>
+                            <label htmlFor="adresseCommerce" className="block text-700 font-medium mb-2">
+                                Adresse du commerce
+                            </label>
+                            <InputText id="adresseCommerce" value={adresseCommerce} onChange={(e) => setAdresseCommerce(e.target.value)} required className="w-full" />
+                        </div>
+                        <div>
+                            <label htmlFor="telephoneCommerce" className="block text-700 font-medium mb-2">
+                                Téléphone du commerce <span className="text-500 font-normal">(facultatif)</span>
+                            </label>
+                            <InputText id="telephoneCommerce" type="tel" value={telephoneCommerce} onChange={(e) => setTelephoneCommerce(e.target.value)} className="w-full" placeholder="06 12 34 56 78" />
+                        </div>
+                        <small className="text-500">Votre commerce sera soumis à la validation de la collectivité avant d&apos;apparaître dans le catalogue.</small>
+                    </>
+                )}
 
                 <Button type="submit" label="Créer mon compte" className="w-full mt-2" loading={busy} />
             </form>
